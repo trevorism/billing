@@ -25,7 +25,7 @@ class StripePaymentProviderIT {
     void testCreatesRealStripeCheckoutSession() {
         assumeTrue(System.getenv("RUN_STRIPE_IT") == "true", "Set RUN_STRIPE_IT=true to run the Stripe integration test")
 
-        StripePaymentProvider provider = new StripePaymentProvider(new AppClientSecureHttpClient(), "https://stripe.trevorism.com")
+        StripePaymentProvider provider = new StripePaymentProvider(new AppClientSecureHttpClient(), "https://stripe.trade.trevorism.com")
         PaymentRequest request = new PaymentRequest(amount: 1.00, description: "billing integration test")
 
         PaymentResult result = provider.receiveMoney(request, new PaymentMethod(provider: "stripe", ownerId: "it-customer"))

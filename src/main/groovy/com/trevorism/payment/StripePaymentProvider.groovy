@@ -24,6 +24,7 @@ import org.slf4j.LoggerFactory
 class StripePaymentProvider implements PaymentProvider {
 
     static final String NAME = "stripe"
+    static final String ORIGIN_SERVICE = "billing"
     private static final Logger log = LoggerFactory.getLogger(StripePaymentProvider)
 
     private final SecureHttpClient httpClient
@@ -50,7 +51,8 @@ class StripePaymentProvider implements PaymentProvider {
                 name              : request.description ?: "Payment",
                 dollars           : request.amount,
                 successCallbackUrl: request.successCallbackUrl ?: "https://trevorism.com",
-                failureCallbackUrl: request.failureCallbackUrl ?: "https://trevorism.com/contact"
+                failureCallbackUrl: request.failureCallbackUrl ?: "https://trevorism.com/contact",
+                originService     : ORIGIN_SERVICE
         ]
         log.info("Creating Stripe checkout session at {} for {} dollars", url, request.amount)
         String response = httpClient.post(url, objectMapper.writeValueAsString(sessionRequest))
