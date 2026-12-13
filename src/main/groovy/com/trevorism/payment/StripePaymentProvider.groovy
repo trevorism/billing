@@ -56,11 +56,13 @@ class StripePaymentProvider implements PaymentProvider {
         ]
         log.info("Creating Stripe checkout session at {} for {} dollars", url, request.amount)
         String response = httpClient.post(url, objectMapper.writeValueAsString(sessionRequest))
-        String sessionId = objectMapper.readValue(response, Map)["id"]
+        Map session = objectMapper.readValue(response, Map)
+        String sessionId = session["id"]
 
         PaymentResult result = new PaymentResult(NAME, TransactionStatus.PENDING)
         result.externalReference = sessionId
-        result.instructions = "Complete the payment using Stripe Checkout session id ${sessionId}".toString()
+        result.redirectUrl = session["url"]
+        result.instructions = "Complete the payment on the Stripe Checkout page for session ${sessionId}".toString()
         return result
     }
 }

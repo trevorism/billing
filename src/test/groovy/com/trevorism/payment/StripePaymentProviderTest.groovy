@@ -41,7 +41,7 @@ class StripePaymentProviderTest {
                 post: { String url, String body ->
                     capturedUrl = url
                     capturedBody = body
-                    return '{"id":"cs_test_123"}'
+                    return '{"id":"cs_test_123","url":"https://checkout.stripe.com/c/pay/cs_test_123"}'
                 }
         ] as SecureHttpClient
 
@@ -57,6 +57,7 @@ class StripePaymentProviderTest {
         assert result.provider == "stripe"
         assert result.status == "PENDING"
         assert result.externalReference == "cs_test_123"
+        assert result.redirectUrl == "https://checkout.stripe.com/c/pay/cs_test_123"
         assert result.instructions.contains("cs_test_123")
     }
 }
