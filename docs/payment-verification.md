@@ -224,8 +224,9 @@ the `trevorism/stripe` service does). So the flow is:
 Billing marks the sessions it creates with `originService: "billing"`, which the stripe service stores in the
 Checkout session's metadata. The stripe service forwards only paid, payment-mode sessions carrying that mark,
 authenticating with its app token (`SYSTEM` role). Subscription sessions and other services' one-off payments
-are never forwarded. A `400` from billing (no receive for that session) is logged and not retried; any other
-failure fails the webhook so Stripe retries it, which is safe because confirmation is idempotent.
+are never forwarded. Billing answers `422` only when no receive matches the session; the stripe service logs
+that and does not retry. Any other failure, including a `400` (malformed request) or `404` (missing route), fails
+the webhook so Stripe retries it, which is safe because confirmation is idempotent.
 
 ### Stripe send (USD payouts)
 Stripe payouts do not fit the non-custodial model: there is no client wallet to sign — funds move from the

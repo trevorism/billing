@@ -20,6 +20,13 @@ class ExceptionHandlersTest {
     }
 
     @Test
+    void testUnknownReceiveMapsTo422() {
+        def response = new UnknownReceiveExceptionHandler().handle(null, new UnknownReceiveException("no receive"))
+        assert response.status == HttpStatus.UNPROCESSABLE_ENTITY
+        assert response.body().message == "no receive"
+    }
+
+    @Test
     void testUnsupportedOperationMapsTo501() {
         def response = new UnsupportedOperationExceptionHandler().handle(null, new UnsupportedOperationException("nope"))
         assert response.status == HttpStatus.NOT_IMPLEMENTED
