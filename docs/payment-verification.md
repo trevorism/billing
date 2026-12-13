@@ -214,7 +214,8 @@ Blockfrost backend. (A Blockfrost project id is a read/submit API token, not a w
 Stripe receive is confirmed by webhook, but billing cannot verify Stripe signatures (it has no Stripe key —
 the `trevorism/stripe` service does). So the flow is:
 
-1. Billing `receive` (stripe) records a `RECEIVE` transaction with `externalReference` = the Checkout **session id**.
+1. Billing `receive` (stripe) records a `RECEIVE` transaction with `externalReference` = the Checkout **session id**,
+   and returns the Checkout page as `redirectUrl` for the caller to send the customer to.
 2. The customer pays; Stripe fires `checkout.session.completed` to the **stripe service** (`/api/billing/webhook`),
    which verifies the signature.
 3. The stripe service then makes a trusted internal call to billing

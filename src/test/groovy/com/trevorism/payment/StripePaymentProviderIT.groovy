@@ -32,6 +32,7 @@ class StripePaymentProviderIT {
 
         assert result.provider == "stripe"
         assert result.externalReference != null
+        assert result.redirectUrl?.startsWith("https://checkout.stripe.com/")
         println "Stripe test-mode checkout session: ${result.externalReference}"
     }
 }
