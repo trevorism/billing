@@ -67,7 +67,7 @@ For the crypto ITs, the test plays **both roles** to prove the production flow e
 (API broadcasts). The seed/mnemonic env vars are the *client's* wallet, not the platform's.
 
 ### Stripe (test mode)
-The provider calls the deployed `stripe.trevorism.com` service, which must be configured with a Stripe
+The provider calls the deployed `stripe.trade.trevorism.com` service, which must be configured with a Stripe
 **test** key. Authentication uses the trevorism `clientId`/`clientSecret` in
 `src/main/resources/secrets.properties`.
 
@@ -221,10 +221,11 @@ the `trevorism/stripe` service does). So the flow is:
    `POST /api/payment/stripe/confirm { "sessionId": "cs_..." }` (secured: `@Secure(SYSTEM, allowInternal=true)`).
 4. Billing finds the receive by session id and marks it `CONFIRMED`.
 
-**Required `trevorism/stripe` change (not in this repo):** on `checkout.session.completed`, forward the
-session id to billing's `/api/payment/stripe/confirm` with an internal token. Until that forwarding is added,
-Stripe receives stay `PENDING` (no funds are lost; confirmation just isn't recorded). The billing side is
-complete and tested.
+Billing marks the sessions it creates with `originService: "billing"`, which the stripe service stores in the
+Checkout session's metadata. The stripe service forwards only paid, payment-mode sessions carrying that mark,
+authenticating with its app token (`SYSTEM` role). Subscription sessions and other services' one-off payments
+are never forwarded. A `400` from billing (no receive for that session) is logged and not retried; any other
+failure fails the webhook so Stripe retries it, which is safe because confirmation is idempotent.
 
 ### Stripe send (USD payouts)
 Stripe payouts do not fit the non-custodial model: there is no client wallet to sign — funds move from the
