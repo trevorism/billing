@@ -8,6 +8,7 @@ import com.trevorism.model.PaymentRequest
 import com.trevorism.model.PaymentResult
 import com.trevorism.model.SendPrepareRequest
 import com.trevorism.model.SignedSendRequest
+import com.trevorism.error.UnknownReceiveException
 import com.trevorism.model.Transaction
 import com.trevorism.model.TransactionStatus
 import com.trevorism.model.TransactionType
@@ -289,7 +290,7 @@ class PaymentService {
         List<Transaction> matches = transactionRepository.filter(new SimpleFilter("externalReference", FilterConstants.OPERATOR_EQUAL, sessionId))
         Transaction transaction = matches?.find { it.type == TransactionType.RECEIVE && it.provider == StripePaymentProvider.NAME }
         if (!transaction) {
-            throw new IllegalArgumentException("No Stripe receive found for session ${sessionId}")
+            throw new UnknownReceiveException("No Stripe receive found for session ${sessionId}")
         }
         if (TransactionStatus.terminal(transaction.status)) {
             return resultOf(transaction)

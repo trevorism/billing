@@ -1,6 +1,7 @@
 package com.trevorism.service
 
 import com.trevorism.data.Repository
+import com.trevorism.error.UnknownReceiveException
 import com.trevorism.model.PaymentMethod
 import com.trevorism.model.PaymentRequest
 import com.trevorism.model.PaymentResult
@@ -440,7 +441,13 @@ class PaymentServiceTest {
     void testConfirmStripeReceiveNotFoundThrows() {
         Repository<Transaction> txRepo = [filter: { f -> [] }] as Repository
         PaymentService service = new PaymentService(new PaymentProviderRegistry([signableProvider("xrp", null, null, null)]), methodRepo(null), txRepo)
-        assertThrows(IllegalArgumentException) { service.confirmStripeReceive("cs_missing") }
+        assertThrows(UnknownReceiveException) { service.confirmStripeReceive("cs_missing") }
+    }
+
+    @Test
+    void testConfirmStripeReceiveWithoutSessionIdIsBadInputNotUnknownReceive() {
+        PaymentService service = new PaymentService(new PaymentProviderRegistry([signableProvider("xrp", null, null, null)]), methodRepo(null), null)
+        assertThrows(IllegalArgumentException) { service.confirmStripeReceive(null) }
     }
 
     @Test
