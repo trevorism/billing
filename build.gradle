@@ -17,14 +17,14 @@ buildscript {
     }
     dependencies {
         classpath 'com.google.cloud.tools:appengine-gradle-plugin:2.8.7'
-        classpath 'com.trevorism:gradle-acceptance-plugin:3.0.0'
+        classpath 'com.trevorism:gradle-acceptance-plugin:3.0.2'
     }
 }
 
 plugins {
     id("groovy")
-    id("com.gradleup.shadow") version "9.6.0"
-    id("io.micronaut.application") version "5.0.2"
+    id("com.gradleup.shadow") version "9.6.1"
+    id("io.micronaut.application") version "5.1.0"
     id("com.github.node-gradle.node") version "7.1.0"
     id("jacoco")
 }
@@ -51,10 +51,10 @@ dependencies {
     implementation("io.micronaut.security:micronaut-security")
     runtimeOnly("org.yaml:snakeyaml")
 
-    implementation 'com.trevorism:datastore-client:4.1.0'
-    implementation 'com.trevorism:secure-http-utils:3.2.1'
-    implementation 'com.trevorism:micronaut-utility-beans:2.0.0'
-    implementation 'com.trevorism:micronaut-ui-auth:1.1.0'
+    implementation 'com.trevorism:datastore-client:4.2.1'
+    implementation 'com.trevorism:secure-http-utils:3.3.0'
+    implementation 'com.trevorism:micronaut-utility-beans:2.2.0'
+    implementation 'com.trevorism:micronaut-ui-auth:1.2.0'
 
     // XRP Ledger (crypto provider)
     implementation platform('org.xrpl:xrpl4j-bom:5.0.0')
@@ -62,12 +62,12 @@ dependencies {
     implementation 'org.xrpl:xrpl4j-client'
 
     // Cardano (crypto provider)
-    implementation 'com.bloxbean.cardano:cardano-client-lib:0.7.1'
-    implementation 'com.bloxbean.cardano:cardano-client-backend-blockfrost:0.7.1'
-    implementation 'com.bloxbean.cardano:cardano-client-backend-koios:0.7.1' // free, keyless backend (good for testnet)
+    implementation 'com.bloxbean.cardano:cardano-client-lib:0.7.3'
+    implementation 'com.bloxbean.cardano:cardano-client-backend-blockfrost:0.7.3'
+    implementation 'com.bloxbean.cardano:cardano-client-backend-koios:0.7.3' // free, keyless backend (good for testnet)
 
     implementation("jakarta.annotation:jakarta.annotation-api")
-    implementation 'io.projectreactor:reactor-core:3.8.6'
+    implementation 'io.projectreactor:reactor-core:3.8.10'
 
     implementation("io.swagger.core.v3:swagger-annotations")
     compileOnly("io.micronaut.openapi:micronaut-openapi"){
@@ -105,7 +105,7 @@ appengine {
         projectId = "trevorism-billing"
         stopPreviousVersion = true
         promote = true
-        version = "1-1-0"
+        version = "1-1-1"
     }
 }
 
