@@ -1,3 +1,8 @@
+## 1.2.0
+
+Remove the unused management module, so billing no longer serves the built-in
+management endpoints. Liveness checks should use /api/ping.
+
 ## 1.1.0
 
 Move the session onto the shared auth libraries. The payment form follows a login

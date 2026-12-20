@@ -47,7 +47,6 @@ dependencies {
 
     implementation("io.micronaut.groovy:micronaut-runtime-groovy")
     implementation("io.micronaut:micronaut-jackson-databind")
-    implementation("io.micronaut:micronaut-management")
     implementation("io.micronaut.security:micronaut-security")
     runtimeOnly("org.yaml:snakeyaml")
 
@@ -105,7 +104,7 @@ appengine {
         projectId = "trevorism-billing"
         stopPreviousVersion = true
         promote = true
-        version = "1-1-1"
+        version = "1-2-0"
     }
 }
 
