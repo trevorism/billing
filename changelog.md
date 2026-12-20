@@ -1,7 +1,7 @@
 ## 1.2.0
 
 Remove the unused management module, so billing no longer serves the built-in
-management endpoints. Liveness checks should use /ping.
+management endpoints. Liveness checks should use /api/ping.
 
 ## 1.1.0
 
