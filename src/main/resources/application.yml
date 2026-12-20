@@ -23,10 +23,6 @@ netty:
   default:
     allocator:
       max-order: 3
-endpoints:
-  health:
-    enabled: true
-    details-visible: ANONYMOUS   # /health for load balancer / uptime checks
 stripe:
   url: https://stripe.trade.trevorism.com
 xrp:                       # all networks are served at once; the payment method's provider selects one
