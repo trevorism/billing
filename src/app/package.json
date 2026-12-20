@@ -17,38 +17,42 @@
   "dependencies": {
     "@crossmarkio/sdk": "^0.4.0",
     "@gemwallet/api": "^3.8.0",
-    "@tailwindcss/vite": "^4.3.3",
+    "@tailwindcss/vite": "^4.3.5",
     "@trevorism/ui-auth": "^1.2.0",
-    "@trevorism/ui-header-bar": "^6.0.0",
+    "@trevorism/ui-header-bar": "^6.4.0",
     "bech32": "^2.0.0",
-    "vue": "^3.5.40",
-    "vue-mixpanel": "^2.0.0",
-    "vue-router": "^5.2.0",
+    "vue": "^3.5.48",
+    "vue-mixpanel": "^3.0.0",
+    "vue-router": "^5.7.6",
     "vue3-click-away": "^1.2.4",
     "vuestic-ui": "^1.10.3"
   },
   "devDependencies": {
     "@rushstack/eslint-patch": "^1.16.1",
     "@trevorism/vitest-test-result-events": "^2.0.0",
-    "@vitejs/plugin-vue": "^6.0.8",
+    "@vitejs/plugin-vue": "^6.1.2",
     "@vue/eslint-config-prettier": "^10.2.0",
-    "@vue/test-utils": "^2.4.11",
-    "autoprefixer": "^10.5.4",
-    "axios": "^1.18.1",
-    "cypress": "^15.18.1",
-    "eslint": "^10.7.0",
-    "eslint-plugin-vue": "^10.9.2",
-    "jsdom": "^29.1.1",
-    "prettier": "^3.9.5",
-    "tailwindcss": "^4.3.3",
-    "vite": "^8.1.5",
-    "vitest": "^4.1.10",
+    "@vue/test-utils": "^2.6.0",
+    "autoprefixer": "^10.7.1",
+    "axios": "^1.22.0",
+    "cypress": "^16.6.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
     "vue-cli-plugin-vuestic-ui": "~1.0.11",
-    "vue-eslint-parser": "^10.4.1"
+    "vue-eslint-parser": "^10.5.1"
   },
   "allowScripts": {
     "vue-demi@0.14.10": true,
     "tiny-secp256k1@1.1.7": true,
-    "cypress@15.18.1": true
+    "cypress@16.6.0": true
+  },
+  "overrides": {
+    "glob": "^14.0.9",
+    "minimatch": "^11.0.19"
   }
 }
