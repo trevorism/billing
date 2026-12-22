@@ -1,3 +1,12 @@
+## 1.3.0
+
+Verify access and session tokens with the shared `TokenVerifier` (micronaut-utility-beans 2.3.0 and micronaut-ui-auth
+1.3.0): RS256 tokens signed by a key in auth's published key set are accepted alongside legacy HS512 tokens, which
+still need `signingKey`.
+
+The version lives only in `appVersion`, driven by gradle-trevorism-versioning-plugin, so a deploy creates a new App
+Engine version instead of overwriting `1-0-0`, and the OpenAPI document reports the real version.
+
 ## 1.2.0
 
 Remove the unused management module, so billing no longer serves the built-in

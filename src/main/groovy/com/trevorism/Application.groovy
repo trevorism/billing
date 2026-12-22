@@ -11,7 +11,7 @@ import org.slf4j.LoggerFactory
 @OpenAPIDefinition(
         info = @Info(
                 title = "Billing API",
-                version = "1.0.0",
+                version = AppVersion.SEMVER,
                 description = "Send and recieve payments from vendors and customers",
                 contact = @Contact(url = "https://trevorism.com", name = "Trevor Brooks", email = "tbrooks@trevorism.com")
         )
