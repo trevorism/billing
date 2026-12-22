@@ -21,5 +21,4 @@ jobs:
     with:
       gcp_project: 'trevorism-trade'
       gcp_project_id: '115921067586'
-      version: '1-0-0'
     secrets: inherit
