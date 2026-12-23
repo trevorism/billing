@@ -1,3 +1,9 @@
+## 1.4.0
+
+Trust only auth's published key set for access and session tokens (micronaut-utility-beans 3.0.0 and micronaut-ui-auth
+2.0.0): tokens signed with the former shared HS512 key are refused, and the key set loads at startup and refreshes in
+the background, so requests never fetch keys themselves.
+
 ## 1.3.0
 
 Verify access and session tokens with the shared `TokenVerifier` (micronaut-utility-beans 2.3.0 and micronaut-ui-auth
