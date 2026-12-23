@@ -1,3 +1,10 @@
+## 1.5.0
+
+Upgrade to Micronaut platform 5.2.11 and Gradle 9.9.4, and run controllers on virtual threads
+(`thread-selection: AUTO`), so a slow downstream call no longer holds up other requests on the instance. Libraries
+aligned with the platform: micronaut-utility-beans 3.0.1 and micronaut-ui-auth 2.0.1. Frontend: axios 1.23.0, cypress
+16.7.0, eslint-plugin-vue 10.14.0 and vite 8.4.5.
+
 ## 1.4.0
 
 Trust only auth's published key set for access and session tokens (micronaut-utility-beans 3.0.0 and micronaut-ui-auth
