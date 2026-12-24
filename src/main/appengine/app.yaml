@@ -1,6 +1,8 @@
 runtime: java25
 service: billing
 entrypoint: java -jar billing-all.jar
+automatic_scaling:
+  max_concurrent_requests: 20
 handlers:
   - url: /.*
     secure: always

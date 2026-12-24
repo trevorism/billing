@@ -1,3 +1,10 @@
+## 1.6.0
+
+Fetch one app token per instance with micronaut-utility-beans 3.0.2 (secure-http-utils 3.4.0): concurrent callers share
+it and it is refreshed a minute before it expires, instead of one token per concurrent request. Each instance accepts up
+to 20 concurrent requests, up from App Engine's default of 10, so a normal page load stays on one instance instead of
+starting new ones.
+
 ## 1.5.0
 
 Upgrade to Micronaut platform 5.2.11 and Gradle 9.9.4, and run controllers on virtual threads
