@@ -54,7 +54,7 @@ dependencies {
 
     implementation 'com.trevorism:datastore-client:4.2.1'
     implementation 'com.trevorism:secure-http-utils:3.4.0'
-    implementation 'com.trevorism:micronaut-utility-beans:3.0.2'
+    implementation 'com.trevorism:micronaut-utility-beans:3.0.3'
     implementation 'com.trevorism:micronaut-ui-auth:2.0.1'
 
     // XRP Ledger (crypto provider)
