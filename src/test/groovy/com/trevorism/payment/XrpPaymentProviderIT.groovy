@@ -1,5 +1,6 @@
 package com.trevorism.payment
 
+import com.trevorism.model.TransactionStatus
 import com.fasterxml.jackson.databind.ObjectMapper
 import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.Test
@@ -58,6 +59,6 @@ class XrpPaymentProviderIT {
 
         println "XRP testnet non-custodial payout: hash=${submission.reference}, engineResult=${submission.status}"
         assert submission.reference != null
-        assert submission.status == "tesSUCCESS"
+        assert submission.status == TransactionStatus.SUBMITTED
     }
 }

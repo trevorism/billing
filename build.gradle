@@ -58,7 +58,7 @@ dependencies {
     implementation 'com.trevorism:micronaut-ui-auth:2.0.1'
 
     // XRP Ledger (crypto provider)
-    implementation platform('org.xrpl:xrpl4j-bom:5.0.0')
+    implementation platform('org.xrpl:xrpl4j-bom:7.0.0')
     implementation 'org.xrpl:xrpl4j-core'
     implementation 'org.xrpl:xrpl4j-client'
 
