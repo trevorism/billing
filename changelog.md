@@ -1,3 +1,8 @@
+## 1.8.0
+
+Upgrade xrpl4j to 7.0.0. XRP payouts are built, signed and submitted the same way; a testnet payout on 7.0.0 was
+validated with `tesSUCCESS`. The XRP integration test now expects the normalized `SUBMITTED` status.
+
 ## 1.7.0
 
 Use micronaut-utility-beans 3.0.3 (micronaut-security-utils 4.1.0): a request whose token arrives while a cold instance
