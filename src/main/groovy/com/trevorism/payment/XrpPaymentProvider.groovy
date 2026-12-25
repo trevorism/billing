@@ -8,6 +8,7 @@ import com.trevorism.model.PaymentRequest
 import com.trevorism.model.PaymentResult
 import com.trevorism.model.TransactionStatus
 import groovy.transform.Memoized
+import groovy.transform.TypeChecked
 import okhttp3.HttpUrl
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
@@ -41,6 +42,7 @@ import org.xrpl.xrpl4j.model.transactions.XrpCurrencyAmount
  * One instance is created per network (xrp-testnet, xrp-mainnet); the network-qualified name is the registry
  * key, and rpcUrl selects the ledger. Instances are produced by {@code BeanFactory}, not component-scanned.
  */
+@TypeChecked
 class XrpPaymentProvider implements PaymentProvider, SignableTransferProvider, ConfirmableProvider, DepositVerifyingProvider, NetworkAwareProvider {
 
     static final String CHAIN = "xrp"

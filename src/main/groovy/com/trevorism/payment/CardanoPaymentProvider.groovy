@@ -23,6 +23,7 @@ import com.trevorism.model.PaymentMethod
 import com.trevorism.model.PaymentRequest
 import com.trevorism.model.PaymentResult
 import com.trevorism.model.TransactionStatus
+import groovy.transform.TypeChecked
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 
@@ -42,6 +43,7 @@ import org.slf4j.LoggerFactory
  * registry key, while {@code network} (preprod/mainnet) selects the backend URL and address validation.
  * Instances are produced by {@code BeanFactory}, not component-scanned.
  */
+@TypeChecked
 class CardanoPaymentProvider implements PaymentProvider, SignableTransferProvider, WitnessAssemblingProvider, ConfirmableProvider, DepositVerifyingProvider, NetworkAwareProvider {
 
     static final String CHAIN = "cardano"
