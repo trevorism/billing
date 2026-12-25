@@ -1,3 +1,8 @@
+## 1.8.1
+
+Type-check the XRP and Cardano payment providers at compile time, so an xrpl4j or cardano-client-lib upgrade that
+removes or renames a method fails the build instead of failing at runtime. No runtime change.
+
 ## 1.8.0
 
 Upgrade xrpl4j to 7.0.0. XRP payouts are built, signed and submitted the same way; a testnet payout on 7.0.0 was
