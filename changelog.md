@@ -1,3 +1,7 @@
+## 1.8.2
+
+Report the deployed version from `/api/version` instead of a hardcoded `1.0.0`.
+
 ## 1.8.1
 
 Type-check the XRP and Cardano payment providers at compile time, so an xrpl4j or cardano-client-lib upgrade that
