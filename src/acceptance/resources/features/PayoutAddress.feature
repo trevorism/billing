@@ -1,0 +1,7 @@
+Feature: Payout address resolution
+  Where a contributor is paid must never be readable by an anonymous caller
+
+  Scenario: Anonymous resolution of a payout address
+    Given the application is alive
+    When I ask who a contributor is paid at without credentials
+    Then the payout address is withheld
