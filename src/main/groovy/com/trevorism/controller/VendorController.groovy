@@ -1,6 +1,8 @@
 package com.trevorism.controller
 
 import com.trevorism.data.Repository
+import com.trevorism.data.model.filtering.FilterConstants
+import com.trevorism.data.model.filtering.SimpleFilter
 import com.trevorism.model.Vendor
 import com.trevorism.secure.Roles
 import com.trevorism.secure.Secure
@@ -15,6 +17,7 @@ import io.micronaut.http.annotation.Get
 import io.micronaut.http.annotation.PathVariable
 import io.micronaut.http.annotation.Post
 import io.micronaut.http.annotation.Put
+import io.micronaut.http.annotation.QueryValue
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.tags.Tag
 import org.slf4j.Logger
@@ -32,11 +35,14 @@ class VendorController {
     }
 
     @Tag(name = "Vendor Operations")
-    @Operation(summary = "List all vendors")
+    @Operation(summary = "List all vendors, or the ones matching an external identity")
     @Secure(Roles.USER)
     @Get(produces = MediaType.APPLICATION_JSON)
-    List<Vendor> list() {
-        return vendorRepository.list()
+    List<Vendor> list(@Nullable @QueryValue String externalId) {
+        if (!externalId) {
+            return vendorRepository.list()
+        }
+        return vendorRepository.filter(new SimpleFilter("externalId", FilterConstants.OPERATOR_EQUAL, externalId))
     }
 
     @Tag(name = "Vendor Operations")
