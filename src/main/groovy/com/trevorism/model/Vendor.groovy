@@ -17,6 +17,8 @@ class Vendor {
     String name
     @Schema(description = "Contact email address")
     String email
+    @Schema(description = "Stable identity this vendor is known by outside the platform, namespaced by source", example = "github:trevorism")
+    String externalId
     @Schema(description = "Owning tenant guid (empty for the default/single tenant)")
     String tenant
     @Schema(description = "When this vendor record was created")
