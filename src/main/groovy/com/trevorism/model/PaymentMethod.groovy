@@ -15,7 +15,9 @@ class PaymentMethod {
 
     @Schema(description = "Unique identifier, assigned by the datastore on create")
     String id
-    @Schema(description = "Provider that owns this method", example = "xrp", allowableValues = ["stripe", "xrp", "cardano"])
+    @Schema(description = "Provider that owns this method; crypto rails are network qualified and a create is rejected unless it names one of these exactly",
+            example = "cardano-preprod",
+            allowableValues = ["stripe", "xrp-testnet", "xrp-mainnet", "cardano-preprod", "cardano-mainnet"])
     String provider
     @Schema(description = "Id of the customer or vendor that owns this method")
     String ownerId
