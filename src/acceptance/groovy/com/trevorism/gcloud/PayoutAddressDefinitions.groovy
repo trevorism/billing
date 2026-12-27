@@ -26,3 +26,27 @@ When(~/^I ask who a contributor is paid at without credentials$/) { ->
 Then(~/^the payout address is withheld$/) { ->
     assert payoutStatus == 401
 }
+
+def registrationStatus
+
+When(~/^I try to register a payout address without credentials$/) { ->
+    HttpURLConnection connection =
+            (HttpURLConnection) new URL("${payoutBaseUrl}/api/payout-address").openConnection()
+    try {
+        connection.requestMethod = "POST"
+        connection.doOutput = true
+        connection.connectTimeout = 15000
+        connection.readTimeout = 15000
+        connection.setRequestProperty("Content-Type", "application/json")
+        connection.outputStream.withWriter { writer ->
+            writer.write('{"externalId":"github:nobody","provider":"cardano-preprod","address":"addr_test1nobody"}')
+        }
+        registrationStatus = connection.responseCode
+    } finally {
+        connection.disconnect()
+    }
+}
+
+Then(~/^the registration is refused$/) { ->
+    assert registrationStatus == 401
+}

@@ -18,4 +18,10 @@ interface NetworkAwareProvider {
 
     /** Human-readable label for the picker, e.g. "XRP Testnet". */
     String getLabel()
+
+    /**
+     * Refuses an address that cannot belong to this provider's chain and network, before it is stored as
+     * somewhere to send money. A wrong-network address fails at payout time, long after the mistake.
+     */
+    void requirePayableAddress(String address)
 }
