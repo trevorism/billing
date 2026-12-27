@@ -12,7 +12,8 @@ import com.trevorism.model.PaymentResult
 interface PaymentProvider {
 
     /**
-     * @return the unique provider key, e.g. "stripe", "xrp", "cardano", matched against {@link PaymentMethod#getProvider}
+     * @return the unique provider key, e.g. "stripe", "xrp-testnet", "cardano-preprod", matched against
+     * {@link PaymentMethod#getProvider}. Crypto rails are network qualified, so there is no bare "cardano".
      */
     String getName()
 
