@@ -6,6 +6,7 @@ import com.trevorism.data.model.filtering.SimpleFilter
 import com.trevorism.model.PayoutAddress
 import com.trevorism.model.PaymentMethod
 import com.trevorism.model.Vendor
+import com.trevorism.payment.PaymentProviderRegistry
 import jakarta.inject.Singleton
 
 @Singleton
@@ -13,10 +14,13 @@ class PayoutAddressService {
 
     private final Repository<Vendor> vendorRepository
     private final Repository<PaymentMethod> paymentMethodRepository
+    private final PaymentProviderRegistry providerRegistry
 
-    PayoutAddressService(Repository<Vendor> vendorRepository, Repository<PaymentMethod> paymentMethodRepository) {
+    PayoutAddressService(Repository<Vendor> vendorRepository, Repository<PaymentMethod> paymentMethodRepository,
+                         PaymentProviderRegistry providerRegistry) {
         this.vendorRepository = vendorRepository
         this.paymentMethodRepository = paymentMethodRepository
+        this.providerRegistry = providerRegistry
     }
 
     PayoutAddress resolve(String externalId, String provider) {
@@ -26,10 +30,11 @@ class PayoutAddressService {
         if (!provider?.trim()) {
             throw new IllegalArgumentException("provider is required")
         }
+        String known = providerRegistry.get(provider.trim()).name
         Vendor vendor = onlyVendor(externalId.trim())
-        PaymentMethod method = onlyMethod(vendor, provider.trim())
+        PaymentMethod method = onlyMethod(vendor, known)
         return new PayoutAddress(externalId: externalId.trim(), vendorId: vendor.id,
-                provider: provider.trim(), address: method.address)
+                provider: known, address: method.address)
     }
 
     private Vendor onlyVendor(String externalId) {
