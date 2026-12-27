@@ -273,6 +273,14 @@ class CardanoPaymentProvider implements PaymentProvider, SignableTransferProvide
         return ada.movePointRight(ADA_DECIMALS).toBigIntegerExact()
     }
 
+    @Override
+    void requirePayableAddress(String address) {
+        if (!address?.trim()) {
+            throw new IllegalArgumentException("A Cardano address is required")
+        }
+        validateCardanoAddress(address.trim())
+    }
+
     private void validateCardanoAddress(String address) {
         // Cardano addresses are network-tagged: mainnet starts with "addr1", testnets with "addr_test".
         // Rejecting a network mismatch here prevents sending funds to an address on the wrong network.

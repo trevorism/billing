@@ -5,7 +5,10 @@ import com.trevorism.data.model.filtering.FilterConstants
 import com.trevorism.data.model.filtering.SimpleFilter
 import com.trevorism.model.PayoutAddress
 import com.trevorism.model.PaymentMethod
+import com.trevorism.model.PayoutRegistration
 import com.trevorism.model.Vendor
+import com.trevorism.payment.NetworkAwareProvider
+import com.trevorism.payment.PaymentProvider
 import com.trevorism.payment.PaymentProviderRegistry
 import jakarta.inject.Singleton
 
@@ -35,6 +38,54 @@ class PayoutAddressService {
         PaymentMethod method = onlyMethod(vendor, known)
         return new PayoutAddress(externalId: externalId.trim(), vendorId: vendor.id,
                 provider: known, address: method.address)
+    }
+
+    PayoutAddress register(PayoutRegistration registration) {
+        if (!registration?.externalId?.trim()) {
+            throw new IllegalArgumentException("externalId is required")
+        }
+        if (!registration.address?.trim()) {
+            throw new IllegalArgumentException("address is required")
+        }
+        String externalId = registration.externalId.trim()
+        String address = registration.address.trim()
+        PaymentProvider provider = providerRegistry.get(registration.provider?.trim())
+        requirePayableOn(provider, address)
+
+        Vendor vendor = vendorFor(externalId, registration.name)
+        requireNoAddressYet(vendor, provider.name)
+        PaymentMethod created = paymentMethodRepository.create(new PaymentMethod(
+                ownerId: vendor.id, provider: provider.name, address: address, dateCreated: new Date()))
+        return new PayoutAddress(externalId: externalId, vendorId: vendor.id,
+                provider: provider.name, address: created.address)
+    }
+
+    private static void requirePayableOn(PaymentProvider provider, String address) {
+        if (!(provider instanceof NetworkAwareProvider)) {
+            return
+        }
+        ((NetworkAwareProvider) provider).requirePayableAddress(address)
+    }
+
+    private Vendor vendorFor(String externalId, String name) {
+        List<Vendor> matches = vendorRepository.filter(
+                new SimpleFilter("externalId", FilterConstants.OPERATOR_EQUAL, externalId)) ?: []
+        if (matches.size() > 1) {
+            throw new IllegalArgumentException("${matches.size()} vendors are registered as ${externalId}; " +
+                    "external identities must be unique before one can be paid")
+        }
+        return matches ? matches.first()
+                : vendorRepository.create(new Vendor(name: name?.trim() ?: externalId, externalId: externalId))
+    }
+
+    private void requireNoAddressYet(Vendor vendor, String provider) {
+        List<PaymentMethod> owned = paymentMethodRepository.filter(
+                new SimpleFilter("ownerId", FilterConstants.OPERATOR_EQUAL, vendor.id)) ?: []
+        PaymentMethod existing = owned.find { it.provider == provider && it.address?.trim() }
+        if (existing) {
+            throw new IllegalArgumentException("Vendor ${vendor.id} is already paid at ${existing.address} on " +
+                    "${provider}; exactly one address per provider is allowed, so change that one instead")
+        }
     }
 
     private Vendor onlyVendor(String externalId) {

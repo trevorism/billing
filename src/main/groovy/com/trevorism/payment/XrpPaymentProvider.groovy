@@ -235,6 +235,11 @@ class XrpPaymentProvider implements PaymentProvider, SignableTransferProvider, C
         return JsonRpcClient.construct(HttpUrl.get(rpcUrl))
     }
 
+    @Override
+    void requirePayableAddress(String address) {
+        validateXrpAddress(address?.trim())
+    }
+
     private static void validateXrpAddress(String address) {
         // Classic XRPL addresses start with 'r'. Testnet and mainnet share the format, so the rpcUrl (not the
         // address) selects the network. The ledger performs full checksum validation at submit.
